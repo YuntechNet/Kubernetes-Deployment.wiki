@@ -26,7 +26,7 @@ If the hostname requires to change, please follow the following instruction.
 ## Install Docker
 1. Install Docker
     ```bash
-    sudo apt-get install docker.io
+    sudo apt-get install -y docker.io
     ```
 2. Start the service
    ```bash
@@ -51,4 +51,21 @@ If the hostname requires to change, please follow the following instruction.
     ```bash 
     sudo systemctl restart docker
     ```
-
+## Installing kubeadm, kubelet, kubectl
+1. 
+   sudo apt-get update
+2. sudo apt-get install apt-transport-https curl
+3. curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
+4. cat << EOF > /etc/apt/source.list.d/kubernetes.list deb https://apt.kubernetes.io/kubernetes-xenial main EOF
+5. Update list of available packages
+    ```bash
+    sudo apt-get update
+    ```
+6. Install kubeadm, kubelet, kubectl
+    ```bash
+    sudo apt-get install kubelet kubeadm kubectl -y
+    ```
+7. Keep the current version and keep not updating
+    ```bash
+    sudo apt-mark hold kubelet kubeadm kubectl
+    ```
