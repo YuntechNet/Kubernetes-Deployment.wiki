@@ -9,13 +9,46 @@ Kubernetes 1.14
 |Docker | 18.09.7         |
 # Before Begin
 If the hostname requires to change, please follow the following instruction.
-* Use hostnamectl to replace your hostname.
-```bash
-sudo hostnamectl set-hostname k8s-hostname
-```
-(* Replace `k8s-hostname` with the hostname you want)
-* After changing the hostname, open `/etc/cloud/cloud.cfg` and set `preserve_hostname` to `true` .
-```bash
-preserve_hostname: true
-```
+1. Use hostnamectl to replace your hostname.
+    ```bash
+    sudo hostnamectl set-hostname k8s-hostname
+    ```
+    (* Replace `k8s-hostname` with the hostname you want)
+2. After changing the hostname, open `/etc/cloud/cloud.cfg` and set `preserve_hostname` to `true` .
+    ```bash
+    preserve_hostname: true
+    ```
+# Installation
+## Disable swap
+1. Turn off the swap file by running the following command: `sudo swapoff -a`
+2. Disable the swap file in '/etc/fstab'. In '/etc/fstab' file, please comment 'swapfile'. (have a '#' in front of '/swapfile')
+3. Remove '/swapfile' if exist. If exist, running the following command: `sudo rm -f /swapfile`
+## Install Docker
+1. Install Docker
+    ```bash
+    sudo apt-get install docker.io
+    ```
+2. Start the service
+   ```bash
+   sudo systemctl start docker
+   ```
+3. Enable the service
+    ```bash
+    sudo systemctl enable docker
+    ```
+4. Set the cgroup driver to systemd
+5. open `/etc/docker/daemon.json` and paste the following json.
+    ```bash
+    {
+        "exec-opt": ["native.cgroupdriver=systemd"]
+    }
+    ```
+5. Reload the daemon
+    ```bash
+    sudo systemctl daemon-reload
+    ```
+6. Restart the service
+    ```bash 
+    sudo systemctl restart docker
+    ```
 
