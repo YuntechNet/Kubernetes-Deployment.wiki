@@ -52,11 +52,22 @@ If the hostname requires to change, please follow the following instruction.
     sudo systemctl restart docker
     ```
 ## Installing kubeadm, kubelet, kubectl
-1. 
-   sudo apt-get update
-2. sudo apt-get install apt-transport-https curl
-3. curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
-4. cat << EOF > /etc/apt/source.list.d/kubernetes.list deb https://apt.kubernetes.io/kubernetes-xenial main EOF
+1. Update list of available packages
+    ```bash
+    sudo apt-get update
+    ```
+2. Install apt-transport-https curl
+    ```bash
+    sudo apt-get install apt-transport-https curl
+    ```
+3. Add key
+    ```bash
+    curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add
+    ```
+4. Add the repository of Kubernetes
+    ```bash
+    cat << EOF > /etc/apt/source.list.d/kubernetes.list deb https://apt.kubernetes.io/kubernetes-xenial main EOF
+    ```
 5. Update list of available packages
     ```bash
     sudo apt-get update
