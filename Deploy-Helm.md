@@ -39,7 +39,7 @@ subjects:
 kubectl create -f rbac-config.yaml
 ```
 
-3. Deploy Tiller
+## Deploy Tiller
 
 Execute the following command to deploy the Tiller(the Helm Server).
 
